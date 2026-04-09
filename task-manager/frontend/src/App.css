@@ -1,0 +1,235 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 24px;
+  color: #1a1a1a;
+}
+
+/* Form */
+.task-form {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.task-form h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #555;
+}
+
+.form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.form-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-row input:focus {
+  border-color: #4a90e2;
+}
+
+.form-row button {
+  padding: 10px 18px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.form-row button:hover:not(:disabled) {
+  background: #357abd;
+}
+
+.form-row button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.form-error {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #d9534f;
+}
+
+/* Task section */
+.task-section {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  border-bottom: 1px solid #eee;
+}
+
+.filter-bar button {
+  flex: 1;
+  padding: 10px;
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  color: #777;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.1s;
+}
+
+.filter-bar button:hover {
+  background: #f9f9f9;
+}
+
+.filter-bar button.active {
+  color: #4a90e2;
+  border-bottom: 2px solid #4a90e2;
+  font-weight: 600;
+}
+
+.count {
+  background: #eee;
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: 0.78rem;
+  color: #666;
+}
+
+/* Status messages */
+.status-msg {
+  padding: 16px 20px;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.status-msg.error {
+  color: #d9534f;
+}
+
+.empty-state {
+  padding: 32px 20px;
+  text-align: center;
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+/* Task list */
+.task-list {
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.1s;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item:hover {
+  background: #fafafa;
+}
+
+.task-item.busy {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.task-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-title {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  cursor: default;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid #4a90e2;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+/* Action buttons */
+.task-actions {
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.task-item:hover .task-actions {
+  opacity: 1;
+}
+
+.task-actions button {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  color: #555;
+}
+
+.task-actions button:hover {
+  background: #f0f0f0;
+}
+
+.btn-delete:hover {
+  border-color: #d9534f !important;
+  color: #d9534f !important;
+  background: #fff5f5 !important;
+}
